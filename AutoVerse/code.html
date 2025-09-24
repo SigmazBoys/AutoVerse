@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoVerse Hub</title>
+
+  <!-- Tailwind CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- ──────────────────  PAGE SCRIPTS  ────────────────── -->
+  <script>
+    /* ---------- AUTH ---------- */
+    async function handleAuth(action) {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('authMessage');
+      try {
+        const res  = await fetch(`http://localhost:5000/api/auth/${action}`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({username,password})
+        });
+        const data = await res.json();
+        msg.innerText = data.msg || data.error;
+      } catch {
+        msg.innerText = 'Server error';
+      }
+    }
+
+    /* ---------- PAGE NAV ---------- */
+    function startSite () {
+      document.getElementById('intro'   ).style.display='none';
+      document.getElementById('mainMenu').style.display='block';
+    }
+    function showPage(id){
+      document.querySelectorAll('.page-section')
+              .forEach(sec=>sec.style.display='none');
+      document.getElementById(id).style.display='block';
+      toggleDropdown(true);            /* close extras after click  */
+    }
+
+    /* ---------- EXTRAS DROPDOWN ---------- */
+    function toggleDropdown(forceClose=null){
+      const dd = document.getElementById('extrasDropdown');
+      if      (forceClose===true ) dd.classList.add   ('hidden');
+      else if (forceClose===false) dd.classList.remove('hidden');
+      else                          dd.classList.toggle('hidden');
+    }
+  </script>
+
+  <!-- ──────────────────  ANIMATION STYLES  ────────────────── -->
+  <style>
+    #extrasDropdown{
+      transition:opacity .3s ease,transform .3s ease;
+      opacity:0; transform:translateY(-10px);
+    }
+    #extrasDropdown:not(.hidden){
+      opacity:1 !important; transform:translateY(0)!important;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-blue-400">
+
+<!-- ──────────  INTRO  ────────── -->
+<div id="intro" class="h-screen flex flex-col justify-center items-center
+             bg-gradient-to-r from-blue-800 to-black text-white text-center px-6">
+
+  <h1 class="text-5xl font-bold mb-4">🔥 Welcome to AutoVerse Hub 🔥</h1>
+  <p  class="text-lg mb-6 max-w-xl">
+      Your ultimate platform for 🔧 gear-heads, 🚗 innovators, and 🔥 future-mobility pioneers!
+  </p>
+  <button onclick="startSite()"
+          class="bg-orange-500 text-white font-bold px-6 py-3 rounded shadow
+                 hover:bg-blue-700 transition">
+          🚀 Enter Hub Now
+  </button>
+</div>
+
+<!-- ──────────  MAIN NAV + CONTENT  ────────── -->
+<div id="mainMenu" style="display:none;">
+
+  <!-- NAVBAR -->
+  <header class="bg-black text-orange-400 p-6 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">🔥 AutoVerse Hub 🔥</h1>
+
+      <nav>
+        <ul class="flex space-x-6 relative">
+          <li><button onclick="showPage('marketplace')" class="hover:text-blue-300">🔥 Marketplace</button></li>
+          <li><button onclick="showPage('parts')"       class="hover:text-blue-300">🧰 Spare Parts</button></li>
+          <li><button onclick="showPage('innovation')"  class="hover:text-blue-300">⚙️ Innovation Lab</button></li>
+          <li><button onclick="showPage('expo')"        class="hover:text-blue-300">🎤 Exhibitions</button></li>
+          <li><button onclick="showPage('auth')"        class="hover:text-blue-300">🔐 Login/Register</button></li>
+
+          <!-- EXTRAS DROPDOWN -->
+          <li class="relative">
+            <button onclick="toggleDropdown()" class="hover:text-blue-300">📦 Extras ▾</button>
+            <ul id="extrasDropdown"
+                class="absolute hidden bg-black border border-blue-500 text-white text-sm mt-2
+                       rounded shadow-lg z-50 w-56">
+
+              <li><button onclick="showPage('role')"   class="block w-full text-left px-4 py-2 hover:bg-blue-800">
+                  🎭 Role Selection</button></li>
+              <li><button onclick="showPage('chatbot')"class="block w-full text-left px-4 py-2 hover:bg-blue-800">
+                  🤖 Chatbot Support</button></li>
+              <li><button onclick="showPage('lang')"   class="block w-full text-left px-4 py-2 hover:bg-blue-800">
+                  🌐 Language Options</button></li>
+              <li><button onclick="showPage('mobile')" class="block w-full text-left px-4 py-2 hover:bg-blue-800">
+                  📱 Mobile Design</button></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container mx-auto mt-10 px-4">
+
+    <!-- Marketplace -->
+    <section id="marketplace" class="page-section py-12" style="display:none;">
+      <h3 class="text-2xl font-bold text-blue-300 mb-4">🛒 Smart Car Marketplace</h3>
+      <p  class="text-white italic mb-4">
+          🚘 Dive into blazing-fast filters, AR showrooms & instant loan calculators! 🔥
+      </p>
+      <ul class="list-disc text-white pl-6 space-y-2">
+        <li>Buy/sell new & used cars</li>
+        <li>Filter by fuel type, EV/hybrid, budget, brand & location</li>
+        <li>360° viewer & phone-cam AR preview</li>
+        <li>Built-in loan & insurance calculator</li>
+      </ul>
+      <video src="videos/CARR.mp4" controls
+             class="w-full max-w-xl rounded shadow mx-auto mt-6"></video>
+
+      <!-- Featured Cars -->
+      <div class="mt-12">
+        <h3 class="text-3xl font-bold text-blue-300 mb-8">🚘 Featured Cars</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Tesla Cybertruck -->
+          <div class="bg-gray-900 rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105">
+            <img src="images/CAR1.png" alt="Tesla Cybertruck" class="w-full h-64 object-cover">
+            <div class="p-4 text-white">
+              <h4 class="text-xl font-semibold mb-2 text-orange-400">Tesla Cybertruck</h4>
+              <p class="text-sm leading-relaxed">
+                A futuristic electric truck with a bulletproof exoskeleton, blazing speed, and advanced AI driving features.
+              </p>
+            </div>
+          </div>
+
+          <!-- Proton Exora -->
+          <div class="bg-gray-900 rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105">
+            <img src="images/CAR2.png" alt="Proton Exora" class="w-full h-64 object-cover">
+            <div class="p-4 text-white">
+              <h4 class="text-xl font-semibold mb-2 text-orange-400">Proton Exora</h4>
+              <p class="text-sm leading-relaxed">
+                Malaysia’s first MPV — offering comfort, turbo power, and smart infotainment for the modern family.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Spare Parts -->
+    <section id="parts" class="page-section py-12" style="display:none;">
+      <h3 class="text-2xl font-bold text-blue-300 mb-4">🔩 Verified Spare Parts Store</h3>
+      <p  class="text-white italic mb-4">
+          🛠️ AI-powered matching, mechanic-approved, trusted by legends. 🔥
+      </p>
+      <ul class="list-disc text-white pl-6 space-y-2">
+        <li>List genuine parts by vehicle model</li>
+        <li>AI VIN / reg-number matcher</li>
+        <li>Mechanic review & rating</li>
+      </ul>
+      <video src="videos/PARTS.mp4" controls
+             class="w-full max-w-xl rounded shadow mx-auto mt-6"></video>
+
+      <!-- ───── Sellable Parts List ───── -->
+      <div class="mt-12">
+        <h3 class="text-2xl font-bold text-blue-300 mb-6">🧰 Available Spare Parts</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Brake Pads -->
+          <div class="bg-gray-800 rounded-lg shadow-lg p-6 text-white">
+            <img src="images/brakepads.jpg" alt="Brake Pads" class="w-full h-48 object-cover rounded mb-4">
+            <h4 class="text-xl font-bold text-orange-400 mb-2">Ceramic Brake Pads</h4>
+            <p class="text-sm mb-2">High-performance ceramic brake pads for smoother braking and reduced wear.</p>
+            <p class="text-sm italic mb-3">💡 How to Use: Replace the old brake pads by unscrewing the caliper, sliding the new pads into the brake assembly.</p>
+            <button class="bg-orange-500 hover:bg-blue-700 text-white px-4 py-2 rounded">🛒 Buy Now – RM 120</button>
+          </div>
+
+          <!-- Spark Plugs -->
+          <div class="bg-gray-800 rounded-lg shadow-lg p-6 text-white">
+            <img src="images/sparkplug.jpg" alt="Spark Plug" class="w-full h-48 object-cover rounded mb-4">
+            <h4 class="text-xl font-bold text-orange-400 mb-2">Platinum Spark Plug</h4>
+            <p class="text-sm mb-2">Improves engine ignition, fuel efficiency, and cold starting.</p>
+            <p class="text-sm italic mb-3">💡 How to Use: Remove old spark plug using a socket wrench, install the new plug with correct torque settings.</p>
+            <button class="bg-orange-500 hover:bg-blue-700 text-white px-4 py-2 rounded">🛒 Buy Now – RM 45</button>
+          </div>
+
+          <!-- Oil Filter -->
+          <div class="bg-gray-800 rounded-lg shadow-lg p-6 text-white">
+            <img src="images/oilfilter.jpg" alt="Oil Filter" class="w-full h-48 object-cover rounded mb-4">
+            <h4 class="text-xl font-bold text-orange-400 mb-2">Bosch Oil Filter</h4>
+            <p class="text-sm mb-2">Prevents engine oil contaminants, increases engine life.</p>
+            <p class="text-sm italic mb-3">💡 How to Use: Drain engine oil, remove old filter, apply oil to the rubber gasket of new filter and screw in tightly.</p>
+            <button class="bg-orange-500 hover:bg-blue-700 text-white px-4 py-2 rounded">🛒 Buy Now – RM 35</button>
+          </div>
+
+          <!-- Wiper Blades -->
+          <div class="bg-gray-800 rounded-lg shadow-lg p-6 text-white">
+            <img src="images/wiperblade.jpg" alt="Wiper Blade" class="w-full h-48 object-cover rounded mb-4">
+            <h4 class="text-xl font-bold text-orange-400 mb-2">RainGuard Wiper Blades</h4>
+            <p class="text-sm mb-2">All-season silicone wipers for streak-free clarity in heavy rain.</p>
+            <p class="text-sm italic mb-3">💡 How to Use: Lift the wiper arm, unclip the old blade, and slide the new blade into place until it clicks.</p>
+            <button class="bg-orange-500 hover:bg-blue-700 text-white px-4 py-2 rounded">🛒 Buy Now – RM 28</button>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Innovation Lab -->
+    <section id="innovation" class="page-section py-12" style="display:none;">
+      <h3 class="text-2xl font-bold text-blue-300 mb-4">🚗 Engine Innovation Lab</h3>
+      <p  class="text-white italic mb-4">
+          💡 Ignite your passion & rule the road of ideas. 🔥
+      </p>
+      <ul class="list-disc text-white pl-6 space-y-2">
+        <li>Upload 3D models, videos & patents</li>
+        <li>Feedback and star-rating system</li>
+        <li>Open-source collaboration board</li>
+      </ul>
+      <video src="videos/CLICK.mp4" controls
+             class="w-full max-w-xl rounded shadow mx-auto mt-6"></video>
+    </section>
+
+    <!-- Exhibitions -->
+    <section id="expo" class="page-section py-12" style="display:none;">
+      <h3 class="text-2xl font-bold text-blue-300 mb-4">🎪 Automotive Exhibitions</h3>
+      <p  class="text-white italic mb-4">
+          🎇 Rubber meets the web—join virtual expos & test-drive sims! 🔥
+      </p>
+      <ul class="list-disc text-white pl-6 space-y-2">
+        <li>Upcoming expos & live streams</li>
+        <li>Virtual launches & test-drive sims</li>
+        <li>Tickets, guest-speakers, live Q&A</li>
+      </ul>
+      <video src="videos/PEOPLES.mp4" controls
+             class="w-full max-w-xl rounded shadow mx-auto mt-6"></video>
+    </section>
+
+    <!-- Extras: Role Selection -->
+    <section id="role" class="page-section py-12" style="display:none;">
+      <h3 class="text-3xl font-bold text-blue-300 mb-4">🎭 Role Selection</h3>
+      <p  class="text-white mb-4">Choose your role & personalize your journey:</p>
+      <ul class="list-disc list-inside text-white space-y-2">
+        <li>🚗 Buyer – browse & favorite cars</li>
+        <li>🧰 Seller – list vehicles, manage offers</li>
+        <li>🔧 Mechanic – review parts & offer diagnostics</li>
+        <li>👩‍💻 Engineer – upload designs & blueprints</li>
+        <li>🎪 Exhibitor – host virtual booths & launches</li>
+      </ul>
+    </section>
+
+    <!-- Extras: Chatbot -->
+    <section id="chatbot" class="page-section py-12" style="display:none;">
+      <h3 class="text-3xl font-bold text-blue-300 mb-4">🤖 Chatbot Support</h3>
+      <p  class="text-white mb-4">Instant AI help, 24/7:</p>
+      <ul class="list-disc list-inside text-white space-y-2">
+        <li>🔍 Search listings & parts</li>
+        <li>📅 Book test drives</li>
+        <li>📦 Track orders</li>
+        <li>💬 Tri-lingual (EN, BM, 中文)</li>
+      </ul>
+    </section>
+
+    <!-- Extras: Language -->
+    <section id="lang" class="page-section py-12" style="display:none;">
+      <h3 class="text-3xl font-bold text-blue-300 mb-4">🌐 Language Options</h3>
+      <p  class="text-white mb-4">Switch site language:</p>
+      <ul class="list-disc list-inside text-white space-y-2">
+        <li>🇬🇧 English</li>
+        <li>🇲🇾 Bahasa Malaysia</li>
+        <li>🇨🇳 Mandarin</li>
+        <li>🛠️ More coming soon</li>
+      </ul>
+    </section>
+
+    <!-- Extras: Mobile -->
+    <section id="mobile" class="page-section py-12" style="display:none;">
+      <h3 class="text-3xl font-bold text-blue-300 mb-4">📱 Mobile-First Design</h3>
+      <p  class="text-white mb-4">Looks & works great everywhere:</p>
+      <ul class="list-disc list-inside text-white space-y-2">
+        <li>⚡ Fast load & low data usage</li>
+        <li>👌 Responsive on phone, tablet, desktop</li>
+        <li>🔔 Push-ready notifications</li>
+      </ul>
+    </section>
+
+    <!-- Auth -->
+    <section id="auth" class="page-section py-12 bg-black rounded shadow mt-10" style="display:none;">
+      <h3 class="text-2xl font-bold text-blue-300 mb-4">🔐 Login / Register</h3>
+      <form class="grid gap-4 max-w-md mx-auto" onsubmit="return false;">
+        <input id="username" type="text" placeholder="Username"
+               class="p-2 border rounded text-black" required>
+        <input id="password" type="password" placeholder="Password"
+               class="p-2 border rounded text-black" required>
+        <div class="flex justify-between">
+          <button type="button" onclick="handleAuth('login')"
+                  class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                  Login</button>
+          <button type="button" onclick="handleAuth('register')"
+                  class="bg-orange-500 text-white px-4
